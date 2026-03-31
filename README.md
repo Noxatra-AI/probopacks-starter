@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PROBOPACKS STARTER
 
-## Getting Started
+A pre-configured Next.js 16 + Tailwind CSS v4 + Framer Motion landing page starter. Glassmorphism dark-mode design system with CSS variables — change the colors in one file and the whole site transforms.
 
-First, run the development server:
+---
+
+## 🚀 Quick Start
 
 ```bash
+# Clone and install
+git clone <your-repo-url> my-new-project
+cd my-new-project
+npm install
+
+# Run dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎨 Brand Setup (5 Minutes)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit these 4 files to set your brand:
 
-## Learn More
+| File | What to change |
+|------|----------------|
+| `src/app/globals.css` | `--color-brand`, `--color-brand-2`, `--color-bg-base` (just hex values) |
+| `src/app/layout.tsx` | `SITE_NAME`, `SITE_TITLE`, `SITE_DESC`, `SITE_URL` |
+| `src/components/layout/Navbar.tsx` | `BRAND_NAME`, `NAV_LINKS` |
+| `src/components/layout/Footer.tsx` | `BRAND_NAME`, `BRAND_TAGLINE`, `FOOTER_LINKS` |
 
-To learn more about Next.js, take a look at the following resources:
+Run `npm run build` — should pass clean.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧱 Adding Sections
 
-## Deploy on Vercel
+Each section lives in `src/components/sections/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Built-in section templates:**
+- `HeroSection.tsx` — Split-screen hero with CTAs. Copy and edit the CONFIG block.
+- `BentoSection.tsx` — 5-card feature grid. Edit the CARDS array.
+- `SectionPlaceholder.tsx` — Empty section with instructions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**To add a new section:**
+1. Run `npm run dev`
+2. Edit `HeroSection.tsx` (copy the pattern) or `SectionPlaceholder.tsx`
+3. Import it in `src/app/page.tsx`
+4. `npm run build` → push → PR
+
+---
+
+## 🎨 Design System
+
+The entire design system lives in `src/app/globals.css`.
+
+**Brand colors** (change these to update the whole site):
+```css
+@theme {
+  --color-brand:      #7C3AED;  /* primary accent */
+  --color-brand-2:    #06B6D4;  /* secondary accent */
+  --color-bg-base:    #0A0A0F;  /* background */
+}
+```
+
+**Utility classes:**
+- `.glass` — Glassmorphism panel
+- `.glow-brand` — Brand-colored glow
+- `.gradient-text` — Gradient on text
+- `.bg-mesh` — Radial gradient background
+- `.animate-float` — Floating animation
+- `.animate-pulse-glow` — Pulsing glow
+- `.animate-marquee` — Infinite horizontal scroll
+
+---
+
+## 🤖 Using Kimi K2.5 for New Sections
+
+Read `PROJSTARTER.md` for the full prompt template.
+
+Quick version:
+1. Read `PROJSTARTER.md`
+2. Fill in your project context
+3. Give Kimi K2.5 the section spec
+4. It writes the file → you build → fix any TypeScript errors → commit → PR
+
+---
+
+## 📁 File Structure
+
+```
+src/
+├── app/
+│   ├── layout.tsx      ← SEO metadata, font, Navbar + Footer
+│   ├── page.tsx         ← Section composition
+│   └── globals.css      ← Design tokens + animations
+├── components/
+│   ├── layout/
+│   │   ├── Navbar.tsx  ← Edit these 3 files with your brand
+│   │   └── Footer.tsx
+│   └── sections/
+│       ├── HeroSection.tsx       ← Copy and customize
+│       ├── BentoSection.tsx       ← Copy and customize
+│       └── SectionPlaceholder.tsx ← Empty template
+└── lib/
+    └── utils.ts         ← cn() utility
+```
+
+---
+
+## ⚠️ Notes
+
+- **Framer Motion + TypeScript:** Variants must be annotated with `Variants` type and ease arrays cast as tuples. See `HeroSection.tsx` for the working pattern.
+- **lucide-react:** Not all icons exist in every version. Check before using.
+- **CSS `@import` for fonts:** Must come before `@import "tailwindcss"` in globals.css.
+
+---
+
+Built with Next.js 16 · Tailwind CSS v4 · Framer Motion · TypeScript
